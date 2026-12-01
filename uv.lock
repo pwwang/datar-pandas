@@ -302,6 +302,8 @@ source = { editable = "." }
 dependencies = [
     { name = "datar" },
     { name = "datar-numpy" },
+    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pandas", version = "3.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pdtypes" },
 ]
 
@@ -325,7 +327,8 @@ dev = [
 requires-dist = [
     { name = "datar", specifier = ">0.15" },
     { name = "datar-numpy", specifier = ">=0.3.6,<0.4" },
-    { name = "pdtypes", specifier = ">=0.3" },
+    { name = "pandas", specifier = ">=2.1" },
+    { name = "pdtypes", specifier = ">=0.4,<0.5" },
     { name = "scipy", marker = "extra == 'all'", specifier = ">=1.8,<2" },
     { name = "wcwidth", marker = "extra == 'all'", specifier = ">=0.2,<0.3" },
 ]
@@ -804,15 +807,15 @@ wheels = [
 
 [[package]]
 name = "pdtypes"
-version = "0.3.1"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pandas", version = "3.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d3/5e/7e7ea3629ad564c97e062119b836119263ed65c6411f162980924ba869aa/pdtypes-0.3.1.tar.gz", hash = "sha256:77171b97bd245dc358327b4349da50f30e90cca34df17d0134c5e092e78e8520", size = 215916, upload-time = "2026-04-15T19:14:59.648Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/54/ad/63248379a46fe3409f7bc20a2b430c9d56f44f9706dac7e5ef8b619791b3/pdtypes-0.4.0.tar.gz", hash = "sha256:921b63be2cdb4e5f42ac4e6c697a6496969d7cd207a4eb2490c73a84022ccc68", size = 240052, upload-time = "2026-12-01T23:13:42.698Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d2/e9/1dcaeef07a314b0f7fa2407100e3883e4c0bc528ea73bf35d58db3bc37e8/pdtypes-0.3.1-py3-none-any.whl", hash = "sha256:cb72558db5bbd25f3894cf9bc2475a6662ccfceeb1b475e8c4cfb9f67042c5fd", size = 7002, upload-time = "2026-04-15T19:14:58.706Z" },
+    { url = "https://files.pythonhosted.org/packages/69/39/31547c9e38c35205a39ccc50a5a8653cffdfc9b537309c918613b146d233/pdtypes-0.4.0-py3-none-any.whl", hash = "sha256:4ad8c1d95e81d5f80fcecc6cb14dd3042173e063ec0aaaa6c2d708c0ad212ec8", size = 6987, upload-time = "2026-12-01T23:13:41.771Z" },
 ]
 
 [[package]]
