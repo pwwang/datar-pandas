@@ -9,7 +9,7 @@ from typing import Any, cast
 from pipda import evaluate_expr, ReferenceAttr, ReferenceItem
 
 from datar.core.utils import arg_match
-from datar.dplyr import mutate, transmute, group_vars, relocate
+from datar.apis.dplyr import mutate, transmute, group_vars, relocate
 
 from ...contexts import Context
 from ...collections import Collection

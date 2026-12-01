@@ -5,7 +5,7 @@ import re
 
 import numpy as np
 from datar_numpy.utils import make_array
-from datar.dplyr import (
+from datar.apis.dplyr import (
     ungroup,
     group_vars,
     where,
