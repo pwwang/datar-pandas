@@ -1,5 +1,6 @@
 """Pivot data from long to wide"""
 
+import warnings
 from typing import Any, Callable, List, Mapping, Optional, Union, cast
 
 import numpy as np
@@ -18,6 +19,23 @@ from ..dplyr.group_by import ungroup
 meta_pd = cast(Any, meta_kwargs)
 
 ROWID_COLUMN = "_PIVOT_ROWID_"
+
+
+def _restore_na(value: Any) -> Any:
+    """Turn the NA sentinel back into a real missing value.
+
+    Recurses into list columns, because duplicated keys are collected
+    into sequences and the sentinel can sit inside one.
+    """
+    if isinstance(value, (list, tuple, np.ndarray)):
+        return [_restore_na(item) for item in value]
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        # An integer column keeps the sentinel as an int, while fillna()
+        # widens a float column so the sentinel arrives as a float there.
+        return np.nan if value == NA_integer_ else value
+    return value
 
 
 @pivot_wider.register(DataFrame, context=Context.SELECT, backend="pandas")
@@ -134,13 +152,28 @@ def _pivot_wider(
     for col in values_from:
         ret[col] = ret[col].fillna(NA_integer_)
 
+    aggfunc = values_fn
+    if values_fn is identity and ret.duplicated(
+        subset=[*id_cols, *names_from], keep=False
+    ).any():
+        # tidyr >= 1.0 keeps duplicated keys instead of raising: the
+        # output gets a list column plus a warning. pandas < 3.1 raises
+        # "Must produce aggregated value" for a non-reducing aggfunc, so
+        # ask for lists explicitly to get the same shape on every version.
+        warnings.warn(
+            "Values are not uniquely identified; output will contain "
+            "list-columns.",
+            stacklevel=2,
+        )
+        aggfunc = list
+
     ret = pd.pivot_table(
         ret,
         index=id_cols,
         columns=names_from,
         fill_value=values_fill,
         values=values_from[0] if len(values_from) == 1 else values_from,
-        aggfunc=values_fn,
+        aggfunc=aggfunc,
     )
 
     ret.columns = _flatten_column_names(
@@ -156,7 +189,13 @@ def _pivot_wider(
     ret.reset_index(drop=True, inplace=True)
     # Get the original NAs back
     for col in ret.columns.difference(id_cols):
-        ret[col] = ret[col].replace({NA_integer_: np.nan})
+        series = ret[col]
+        if series.dtype == object:
+            # A list column holds sequences; Series.replace() compares
+            # whole elements and raises the ambiguous truth-value error.
+            ret[col] = series.map(_restore_na)
+        else:
+            ret[col] = series.replace({NA_integer_: np.nan})
 
     if names_sort:
         ret = ret.loc[:, sorted(ret.columns)]
