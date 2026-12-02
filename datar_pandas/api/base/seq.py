@@ -205,7 +205,10 @@ def _rep_df(x, times=1, length=None, each=1):
 
 @rep.register(TibbleGrouped, backend="pandas")
 def _rep_grouped(x, times=1, length=None, each=1):
-    out = rep.dispatch(DataFrame)(x, times, length, each)
+    # Replicate a plain frame: pandas >= 3.1 keeps the subclass through
+    # concat() but drops the grouping metadata, so slicing the result
+    # raises KeyError on 'grouped'. reconstruct_tibble re-attaches it.
+    out = rep.dispatch(DataFrame)(DataFrame(x), times, length, each)
     return reconstruct_tibble(out, x)
 
 
