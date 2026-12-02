@@ -11,7 +11,7 @@ dependencies = [
     "pandas>=2.1",
     "pdtypes>=0.4,<0.5",
     "datar>0.15",
-    "datar-numpy>=0.3.6,<0.4",
+    "datar-numpy>=0.4.0,<0.5",
 ]
 
 [tool.hatch.version]
