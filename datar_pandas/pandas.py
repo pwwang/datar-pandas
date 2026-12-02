@@ -14,6 +14,7 @@ from pandas.api.types import (  # noqa: F401
     is_number,
     is_scalar,
     is_categorical_dtype,  # type: ignore[attr-defined]
+    is_datetime64_any_dtype,
     is_complex_dtype,
     is_integer,
     is_integer_dtype,
