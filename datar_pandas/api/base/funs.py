@@ -53,8 +53,7 @@ def _diff_sgb_post(out, x, lag=1, differences=1):
     non_na_out = non_na_out.explode()
     grouping = pd.Categorical(non_na_out.index, categories=out.index.unique())
     return (
-        non_na_out.explode()
-        .reset_index(drop=True)
+        non_na_out.reset_index(drop=True)
         .groupby(grouping, observed=False, sort=x.sort, dropna=x.dropna)
     )
 

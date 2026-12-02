@@ -1,3 +1,5 @@
+"""Functions ported from tidyverse-tibble"""
+
 from typing import Any, cast
 
 from datar.core.utils import logger
@@ -14,7 +16,6 @@ from datar.apis.tibble import (
     column_to_rownames,
 )
 
-"""Functions ported from tidyverse-tibble"""
 from ...common import is_scalar, setdiff
 from ...contexts import Context
 from ...utils import get_grouper

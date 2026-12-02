@@ -6,7 +6,7 @@ https://github.com/tidyverse/tidyr/blob/HEAD/R/drop-na.R
 from typing import Any, cast
 
 from datar.core.utils import arg_match
-from datar.dplyr import ungroup
+from datar.apis.dplyr import ungroup
 from datar.apis.tidyr import drop_na
 
 from ...pandas import DataFrame

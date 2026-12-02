@@ -1,5 +1,6 @@
 # tests grabbed from:
 # https://github.com/tidyverse/tidyr/blob/HEAD/tests/testthat/test-pivot-wide.R
+import numpy as np
 import pytest
 
 from datar import f
@@ -175,10 +176,24 @@ def test_duplicated_keys_aggregated_by_values_fn():
     assert_iterable_equal(pv.x, [3.0, 3.0])
 
 
-def test_duplicated_keys_produce_list_column_with_error():
+def test_duplicated_keys_produce_list_column_with_warning():
     df = tibble(a=c(1, 1, 2), key=c("x", "x", "x"), val=c[1:4])
-    with pytest.raises(ValueError, match="aggregated value"):
-        pivot_wider(df, names_from=f.key, values_from=f.val)
+    with pytest.warns(UserWarning, match="list-column"):
+        pv = pivot_wider(df, names_from=f.key, values_from=f.val)
+    assert_iterable_equal(pv.a, [1, 2])
+    assert pv.x.tolist() == [[1, 2], [3]]
+
+
+def test_duplicated_keys_restore_na_inside_list_column():
+    df = tibble(
+        a=c(1, 1, 2), key=c("x", "x", "x"), val=[1.0, float("nan"), 3.0]
+    )
+    with pytest.warns(UserWarning, match="list-column"):
+        pv = pivot_wider(df, names_from=f.key, values_from=f.val)
+    first, second = pv.x.tolist()
+    assert first[0] == 1.0
+    assert np.isnan(first[1])
+    assert second == [3.0]
 
 
 def test_values_fn_can_keep_list():

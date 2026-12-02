@@ -50,6 +50,7 @@ from ...pandas import (
     is_bool_dtype,
     is_numeric_dtype,
     is_categorical_dtype,
+    is_datetime64_any_dtype,
     get_obj,
 )
 from ...common import is_scalar
@@ -247,9 +248,18 @@ def _as_date(
     tz=0,
     origin=None,
 ):
+    values = x.values
+    if is_datetime64_any_dtype(x):
+        # A datetime value already denotes a date, so floor it here. The
+        # numpy backend turns a np.datetime64 into a Python object with
+        # .item(); at nanosecond resolution that is an integer count of
+        # nanoseconds, which the integer path below would misread as a
+        # number of days.
+        values = values.astype("datetime64[D]")
+
     out = pd.to_datetime(
         as_date.dispatch(np.ndarray, backend="numpy")(
-            x.values,
+            values,
             format=format,
             try_formats=try_formats,
             optional=optional,

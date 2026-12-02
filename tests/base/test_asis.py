@@ -129,7 +129,9 @@ def test_as_date():
         ],
     )
 
-    x = pd.Series([1, 2, 3], dtype="datetime64[ns]")
+    x = pd.Series(
+        [0, 86_400_000_000_000, 172_800_000_000_000], dtype="datetime64[ns]"
+    )
     assert_iterable_equal(
         as_date(x),
         [
@@ -139,7 +141,9 @@ def test_as_date():
         ],
     )
 
-    x = pd.Series([1, 2, 3], dtype="datetime64[ns]").groupby([1, 1, 2])
+    x = pd.Series(
+        [0, 86_400_000_000_000, 172_800_000_000_000], dtype="datetime64[ns]"
+    ).groupby([1, 1, 2])
     assert_iterable_equal(
         as_date(x).obj,
         [

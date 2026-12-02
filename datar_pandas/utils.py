@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import textwrap
 import warnings
 from typing import TYPE_CHECKING, Any, Hashable, Iterable, Mapping, Optional
@@ -27,7 +28,26 @@ NA_real_ = np.nan
 NA_compex_ = complex(NA_real_, NA_real_)
 
 DEFAULT_COLUMN_PREFIX = "_VAR_"
-PANDAS_VERSION = Version(*map(int, pd.__version__.split(".")[:3]))
+
+
+def _parse_pandas_version(version: str) -> Version:
+    """Parse the release part of a pandas version string.
+
+    pandas can report a pre-release or a local build, for example
+    ``3.0.0rc1`` or ``2.3.0+4.g1dfc98e16a``. Only the leading numeric
+    release segments are meaningful when comparing versions.
+    """
+    release = version.split("+")[0].split("-")[0]
+    parts = []
+    for part in release.split(".")[:3]:
+        match = re.match(r"\d+", part)
+        parts.append(int(match.group()) if match else 0)
+    while len(parts) < 3:
+        parts.append(0)
+    return Version(*parts)
+
+
+PANDAS_VERSION = _parse_pandas_version(pd.__version__)
 
 meta_kwargs = {"__backend": "pandas", "__ast_fallback": "normal"}
 

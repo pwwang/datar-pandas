@@ -13,22 +13,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [3.9, "3.10", "3.11", "3.12"]
+        python-version: [3.9, "3.10", "3.11", "3.12", "3.13", "3.14"]
         pandas: [
-          # pandas==2.0.0,
+          # 2.1/2.2 cap numpy<2, so they cannot be combined with
+          # datar-numpy>=0.4 (which requires numpy>=2). 2.3.0 is the floor.
           # pandas==2.1.0,
-          pandas==2.2.0,
+          # pandas==2.2.0,
+          pandas==2.3.0,
+          pandas==3.0.0,
           pandas
         ]
-        # exclude:
-        #   - python-version: 3.9
-        #     pandas: pandas==2.0.0
-        #   - python-version: 3.9
-        #     pandas: pandas==2.1.0
-        #   - python-version: "3.10"
-        #     pandas: pandas==2.0.0
-        #   - python-version: "3.10"
-        #     pandas: pandas==2.1.0
+        exclude:
+          # pandas 2.3.0 ships wheels up to cp313 (no cp314)
+          - python-version: "3.14"
+            pandas: pandas==2.3.0
+          # pandas 3.0.0 requires python >=3.11
+          - python-version: 3.9
+            pandas: pandas==3.0.0
+          - python-version: "3.10"
+            pandas: pandas==3.0.0
 
     steps:
       - uses: actions/checkout@v6
