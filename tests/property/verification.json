@@ -1,0 +1,211 @@
+{
+ "repo": "datar-pandas",
+ "suite": {
+  "rc": 0,
+  "wall_s": 4.12,
+  "tail": "......................                                                   [100%]\n============================= slowest 5 durations ==============================\n0.62s call     tests/property/test_property_dplyr.py::test_rows_key_matching_duplicate_x_keys\n0.36s call     tests/property/test_property_dplyr.py::test_reframe_semantics\n0.28s call     tests/property/test_property_dplyr.py::test_symdiff_set_algebra\n0.25s call     tests/property/test_property_core.py::test_grouped_verbs_use_grouper_api\n0.24s call     tests/property/test_property_dplyr.py::test_pick_selects_columns\n22 passed in 3.63s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_any_of_preserves_requested_column_order",
+   "pre_fix_commit": "9eff55a39bd91fce46cc1eae1a5f3a1edb328e9f",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_group_by_pandas_grouper",
+   "pre_fix_commit": "df06457d7d3ca526ac0c3244a850cdc5653ee0eb",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.1,
+   "tail": "E     Use -v to get more diff\nE   Failing test case: test_group_by_pandas_grouper(\nE       # The test always failed when commented parts were varied together.\nE       values=[0],  # or any other generated value\nE       freq='2D',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_dplyr.py::test_group_by_pandas_grouper - ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.43s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_recode_factor_non_string_levels",
+   "pre_fix_commit": "52899c1318c294d400721bac01b6aacd820ed528",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.8,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       levels=[0, 1],  # or any other generated value\nE       values=[-5],  # or any other generated value\nE       labels=['_', '-', 'w', 'x'],  # or any other generated value\nE       ordered=False,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_dplyr.py::test_recode_factor_non_string_levels\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.18s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_reframe_semantics",
+   "pre_fix_commit": "a89d877483254d9f38695e97f2a1901dbd9820aa",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "../../../../datar-pandas/.venv/lib/python3.12/site-packages/pipda/reference.py:37: in _pipda_eval\n    raise ContextError(\nE   pipda.context.ContextError: Cannot evaluate `ReferenceAttr` object without a context.\nE   Failing test case: test_reframe_semantics(\nE       rows=[('a', 0)],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_dplyr.py::test_reframe_semantics - pipda....\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.79s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_rows_key_matching_duplicate_x_keys",
+   "pre_fix_commit": "05c95c2a573a39cb3630eb6d2404d224fde0855a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.4,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       base=[(0, 0)],  # or any other generated value\nE       data=data(...),\nE   )\nE   Draw 1: [0]  # or any other generated value\nE   Draw 2: [20]  # or any other generated value\n=========================== short test summary info ============================\nFAILED tests/property/test_property_dplyr.py::test_rows_key_matching_duplicate_x_keys\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.99s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_slice_negative_n_and_prop",
+   "pre_fix_commit": "b108cbcf52fcfa2e81c4f9d20e730b8f10c1e727",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_mutate_keep_none_vs_transmute_order",
+   "pre_fix_commit": "6059d20845bda755c6157024796a5faa32f9b055",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_summarise_rowwise_is_silent",
+   "pre_fix_commit": "1434a89ee718a966a975b76cc5dabcf71f113c05",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_ntile_balanced_bins",
+   "pre_fix_commit": "9907c30a9c4ea71d34cb82588fb3dbc6947623d0",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.2,
+   "tail": "ndas-9907c30a9c/tests/conftest.py\", line 21, in pytest_sessionstart\nINTERNALERROR>     options(\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/datar/core/options.py\", line 75, in options\nINTERNALERROR>     oldval = OPTIONS[key]\nINTERNALERROR>              ~~~~~~~^^^^^\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/diot/diot.py\", line 282, in __getitem__\nINTERNALERROR>     return super().__getitem__(original_key)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR> KeyError: 'use_modin'",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_pick_selects_columns",
+   "pre_fix_commit": "5e53517281c59dd502821886745eaf159ee1a5eb",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "E   Failing test case: test_pick_selects_columns(\nE       # The test always failed when commented parts were varied together.\nE       cols=['a'],  # or any other generated value\nE       data=data(...),\nE   )\nE   Draw 1: ['ca']  # or any other generated value\n=========================== short test summary info ============================\nFAILED tests/property/test_property_dplyr.py::test_pick_selects_columns - Typ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.81s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_consecutive_id_runs",
+   "pre_fix_commit": "87698b30c60bebddcef98264f6aeca18b0feabbf",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "ckages/datar/apis/dplyr.py:767: in consecutive_id\n    raise _NotImplementedByCurrentBackendError(\"consecutive_id\", x)\nE   datar.core.utils.NotImplementedByCurrentBackendError: 'consecutive_id' (data type: list, backends: numpy, pandas)\nE   Failing test case: test_consecutive_id_runs(\nE       vals=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_dplyr.py::test_consecutive_id_runs - data...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.34s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_symdiff_set_algebra",
+   "pre_fix_commit": "e99d474376503a54f92559d132d6affd9f4b62b7",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": "E   datar.core.utils.NotImplementedByCurrentBackendError: 'symdiff' (data type: list, backends: numpy, pandas)\nE   Failing test case: test_symdiff_set_algebra(\nE       # The test always failed when commented parts were varied together.\nE       xs=[],  # or any other generated value\nE       ys=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_dplyr.py::test_symdiff_set_algebra - data...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.51s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_cross_join_cartesian",
+   "pre_fix_commit": "1423bd2a118de8ed0c067e32cc08c4bc273d09e7",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.8,
+   "tail": "datar.core.utils.NotImplementedByCurrentBackendError: 'cross_join' (data type: Tibble, backends: numpy, pandas)\nE   Failing test case: test_cross_join_cartesian(\nE       # The test always failed when commented parts were varied together.\nE       xs=[0],  # or any other generated value\nE       ys=[0],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_dplyr.py::test_cross_join_cartesian - dat...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.80s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_bind_rows_cols_and_tibble_metadata",
+   "pre_fix_commit": "3e0aeabdf97e53b7b481bddfb19abca75e6dec74",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.1,
+   "tail": "NALERROR>     options(import_names_conflict=\"silent\", backends=[\"numpy\", \"pandas\"])\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/datar/core/options.py\", line 75, in options\nINTERNALERROR>     oldval = OPTIONS[key]\nINTERNALERROR>              ~~~~~~~^^^^^\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/diot/diot.py\", line 282, in __getitem__\nINTERNALERROR>     return super().__getitem__(original_key)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR> KeyError: 'import_names_conflict'",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_coalesce_first_non_missing",
+   "pre_fix_commit": "aeb040b932af1cf4dfee5733ce936f6d7281ef44",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.1,
+   "tail": "NALERROR>     options(import_names_conflict=\"silent\", backends=[\"numpy\", \"pandas\"])\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/datar/core/options.py\", line 75, in options\nINTERNALERROR>     oldval = OPTIONS[key]\nINTERNALERROR>              ~~~~~~~^^^^^\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/diot/diot.py\", line 282, in __getitem__\nINTERNALERROR>     return super().__getitem__(original_key)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR> KeyError: 'import_names_conflict'",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_grouped_verbs_use_grouper_api",
+   "pre_fix_commit": "daaf8fda9eff38e7c32100db37f902dd1dd211a5",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.4,
+   "tail": "pandas/.venv/lib/python3.12/site-packages/pandas/core/groupby/groupby.py:869: in __getattr__\n    raise AttributeError(\nE   AttributeError: 'DataFrameGroupBy' object has no attribute 'grouper'. Did you mean: '_grouper'?\nE   Failing test case: test_grouped_verbs_use_grouper_api(\nE       rows=[('u', 0)],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_core.py::test_grouped_verbs_use_grouper_api\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.86s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_agg_result_compatible_order_insensitive_multiindex",
+   "pre_fix_commit": "b26c3fa40d0fc80fce369976149ae4c964d01c86",
+   "outcome": "PASSED_pre_fix(not_demonstrated)",
+   "rc": 0,
+   "wall_s": 5.5,
+   "tail": ".                                                                        [100%]\n1 passed in 0.22s",
+   "attempts": 4
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_grouped_numpy_nan_reductions",
+   "pre_fix_commit": "1d9f2163eb3d2c16deafd2e5772d938dd84f5ea0",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.5,
+   "tail": "pandas/.venv/lib/python3.12/site-packages/pandas/core/groupby/groupby.py:869: in __getattr__\n    raise AttributeError(\nE   AttributeError: 'DataFrameGroupBy' object has no attribute 'grouper'. Did you mean: '_grouper'?\nE   Failing test case: test_grouped_numpy_nan_reductions(\nE       rows=[('u', 0.0)],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_core.py::test_grouped_numpy_nan_reductions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.93s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_quantile_linear_interpolation",
+   "pre_fix_commit": "60f9aff37f1a1bf00c159d6f4c5f99a568eee325",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.2,
+   "tail": "ndas-60f9aff37f/tests/conftest.py\", line 21, in pytest_sessionstart\nINTERNALERROR>     options(\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/datar/core/options.py\", line 75, in options\nINTERNALERROR>     oldval = OPTIONS[key]\nINTERNALERROR>              ~~~~~~~^^^^^\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/diot/diot.py\", line 282, in __getitem__\nINTERNALERROR>     return super().__getitem__(original_key)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR> KeyError: 'use_modin'",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_grouped_string_accessor_preserves_order",
+   "pre_fix_commit": "96a758c6c4279c1bfd662b98dc5935472acd85b4",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.2,
+   "tail": "ndas-96a758c6c4/tests/conftest.py\", line 17, in pytest_sessionstart\nINTERNALERROR>     options(\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/datar/core/options.py\", line 75, in options\nINTERNALERROR>     oldval = OPTIONS[key]\nINTERNALERROR>              ~~~~~~~^^^^^\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/diot/diot.py\", line 282, in __getitem__\nINTERNALERROR>     return super().__getitem__(original_key)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR> KeyError: 'use_modin'",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_arrange_sorts_and_preserves_rows",
+   "pre_fix_commit": "37fb594730a3605c2ebee9bef59b7e65ea80725c",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.1,
+   "tail": "NALERROR>     options(import_names_conflict=\"silent\", backends=[\"numpy\", \"pandas\"])\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/datar/core/options.py\", line 75, in options\nINTERNALERROR>     oldval = OPTIONS[key]\nINTERNALERROR>              ~~~~~~~^^^^^\nINTERNALERROR>   File \"/home/pwwang/github/datar-pandas/.venv/lib/python3.12/site-packages/diot/diot.py\", line 282, in __getitem__\nINTERNALERROR>     return super().__getitem__(original_key)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR> KeyError: 'import_names_conflict'",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_tidyr.py::test_pivot_wider_duplicate_keys_list_columns",
+   "pre_fix_commit": "c672c54859fe2e9cd4ac18b871bc73d1ad1fc983",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.0,
+   "tail": "inplace keyword in Tibble.reset_index is deprecated and will be removed in a future version (PDEP-8).\\nSee https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.')].\nE   Failing test case: test_pivot_wider_duplicate_keys_list_columns(\nE       extra=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_tidyr.py::test_pivot_wider_duplicate_keys_list_columns\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.48s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}
