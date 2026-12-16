@@ -28,6 +28,7 @@ pandas = "datar_pandas:plugin"
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6,<7",
     "pytest>=8",
     "pytest-cov>=6",
     "flake8",
