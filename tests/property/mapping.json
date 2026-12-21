@@ -1,0 +1,679 @@
+{
+ "repo": "datar-pandas",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_any_of_preserves_requested_column_order",
+   "invariant": "select(any_of(requested)) keeps the first occurrence of each existing requested column in request order and silently ignores missing names.",
+   "primary_fix": "da104a2ddd9fb43a852215f44a74d3dc99d9c65c",
+   "fix_commits": [
+    "da104a2ddd9fb43a852215f44a74d3dc99d9c65c",
+    "a8b82b9593830495ea629c8c7326e1a8c2b4c8fb"
+   ],
+   "pre_fix_commit": "9eff55a39bd91fce46cc1eae1a5f3a1edb328e9f",
+   "demonstrated": "confirmed: ERRORED at pre-fix 9eff55a39b"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_group_by_pandas_grouper",
+   "invariant": "group_by accepts a pandas.Grouper as a time-based grouping specification that exposes its key as a group variable, aggregates all rows, and rejects combined or conflicting grouping forms with ValueError.",
+   "primary_fix": "3416495ca13297ad7ffdb976b626247b857656e7",
+   "fix_commits": [
+    "3416495ca13297ad7ffdb976b626247b857656e7"
+   ],
+   "pre_fix_commit": "df06457d7d3ca526ac0c3244a850cdc5653ee0eb",
+   "demonstrated": "confirmed: FAILED at pre-fix df06457d7d"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_recode_factor_non_string_levels",
+   "invariant": "recode maps factor levels keyed by non-string values to replacement labels while preserving value order and ordered-factor metadata.",
+   "primary_fix": "b26c3fa40d0fc80fce369976149ae4c964d01c86",
+   "fix_commits": [
+    "b26c3fa40d0fc80fce369976149ae4c964d01c86"
+   ],
+   "pre_fix_commit": "52899c1318c294d400721bac01b6aacd820ed528",
+   "demonstrated": "confirmed: FAILED at pre-fix 52899c1318"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_reframe_semantics",
+   "invariant": "reframe returns an ungrouped tibble that applies each expression once per group and expands vector-valued results into multiple rows.",
+   "primary_fix": "6d94e005fce8ac7aee672817a7d8b1aaa5bc37a6",
+   "fix_commits": [
+    "6d94e005fce8ac7aee672817a7d8b1aaa5bc37a6"
+   ],
+   "pre_fix_commit": "a89d877483254d9f38695e97f2a1901dbd9820aa",
+   "demonstrated": "confirmed: FAILED at pre-fix a89d877483"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_rows_key_matching_duplicate_x_keys",
+   "invariant": "rows_update, rows_insert, and rows_insert(conflict=\"ignore\") match y on the key against every matching x row when x keys repeat, leave x unmutated, and preserve row order and duplicates.",
+   "primary_fix": "177c6b3cb6e262c5a8f5db9c1896e07bcb528e24",
+   "fix_commits": [
+    "177c6b3cb6e262c5a8f5db9c1896e07bcb528e24",
+    "05c95c2a573a39cb3630eb6d2404d224fde0855a",
+    "e99d474376503a54f92559d132d6affd9f4b62b7"
+   ],
+   "pre_fix_commit": "05c95c2a573a39cb3630eb6d2404d224fde0855a",
+   "demonstrated": "confirmed: FAILED at pre-fix 05c95c2a57"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_slice_negative_n_and_prop",
+   "invariant": "negative n and negative prop in slice_head, slice_tail, slice_min, and slice_max keep max(ceil(total + n), 0) and max(ceil((1 + prop) * total), 0) rows respectively.",
+   "primary_fix": "56a69ce2bd3420463f52f559f4891416811af3ba",
+   "fix_commits": [
+    "56a69ce2bd3420463f52f559f4891416811af3ba"
+   ],
+   "pre_fix_commit": "b108cbcf52fcfa2e81c4f9d20e730b8f10c1e727",
+   "demonstrated": "confirmed: ERRORED at pre-fix b108cbcf52"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_mutate_keep_none_vs_transmute_order",
+   "invariant": "mutate(_keep=\"none\") retains surviving original columns in data order while transmute orders kept grouping columns and mutated outputs by request order, without mutating the input.",
+   "primary_fix": "b108cbcf52fcfa2e81c4f9d20e730b8f10c1e727",
+   "fix_commits": [
+    "b108cbcf52fcfa2e81c4f9d20e730b8f10c1e727",
+    "76d80682303422e6c0f35eca33ba9a2dd0f0c00d"
+   ],
+   "pre_fix_commit": "6059d20845bda755c6157024796a5faa32f9b055",
+   "demonstrated": "confirmed: ERRORED at pre-fix 6059d20845"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_summarise_rowwise_is_silent",
+   "invariant": "summarising a rowwise tibble aggregates per row without logging an \"ungrouped output\" message and returns one summary row per input row.",
+   "primary_fix": "6059d20845bda755c6157024796a5faa32f9b055",
+   "fix_commits": [
+    "6059d20845bda755c6157024796a5faa32f9b055"
+   ],
+   "pre_fix_commit": "1434a89ee718a966a975b76cc5dabcf71f113c05",
+   "demonstrated": "confirmed: ERRORED at pre-fix 1434a89ee7"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_ntile_balanced_bins",
+   "invariant": "ntile produces contiguous, balanced, monotonically increasing bins covering 1 through min(n, length) and preserves NA positions.",
+   "primary_fix": "7bd9a14a18555c5ba2a7262e485dddfe6ae19f8c",
+   "fix_commits": [
+    "7bd9a14a18555c5ba2a7262e485dddfe6ae19f8c",
+    "b722caa7dc7c16b451cb114cf1590194657117f0"
+   ],
+   "pre_fix_commit": "9907c30a9c4ea71d34cb82588fb3dbc6947623d0",
+   "demonstrated": "confirmed: ERRORED at pre-fix 9907c30a9c"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_pick_selects_columns",
+   "invariant": "pick selects requested columns, prefixes its output columns when used inside mutate, and raises ValueError when a grouping column is selected.",
+   "primary_fix": "1423bd2a118de8ed0c067e32cc08c4bc273d09e7",
+   "fix_commits": [
+    "1423bd2a118de8ed0c067e32cc08c4bc273d09e7"
+   ],
+   "pre_fix_commit": "5e53517281c59dd502821886745eaf159ee1a5eb",
+   "demonstrated": "confirmed: FAILED at pre-fix 5e53517281"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_consecutive_id_runs",
+   "invariant": "consecutive_id assigns incrementing ids that change only when the current value differs from the immediately preceding value.",
+   "primary_fix": "5e53517281c59dd502821886745eaf159ee1a5eb",
+   "fix_commits": [
+    "5e53517281c59dd502821886745eaf159ee1a5eb"
+   ],
+   "pre_fix_commit": "87698b30c60bebddcef98264f6aeca18b0feabbf",
+   "demonstrated": "confirmed: FAILED at pre-fix 87698b30c6"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_symdiff_set_algebra",
+   "invariant": "symdiff returns the deduplicated symmetric difference of its inputs for both vectors and data frames.",
+   "primary_fix": "87698b30c60bebddcef98264f6aeca18b0feabbf",
+   "fix_commits": [
+    "87698b30c60bebddcef98264f6aeca18b0feabbf"
+   ],
+   "pre_fix_commit": "e99d474376503a54f92559d132d6affd9f4b62b7",
+   "demonstrated": "confirmed: FAILED at pre-fix e99d474376"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_cross_join_cartesian",
+   "invariant": "cross_join returns the full cartesian product with suffix-disambiguated overlapping columns and concatenates non-overlapping columns in input order.",
+   "primary_fix": "07e73a5ce784f339abeafb7a16d8961b61254cfe",
+   "fix_commits": [
+    "07e73a5ce784f339abeafb7a16d8961b61254cfe"
+   ],
+   "pre_fix_commit": "1423bd2a118de8ed0c067e32cc08c4bc273d09e7",
+   "demonstrated": "confirmed: FAILED at pre-fix 1423bd2a11"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_bind_rows_cols_and_tibble_metadata",
+   "invariant": "bind_rows concatenates frames in input order preserving the first frame column order, bind_cols appends mapping columns, and Tibble construction, copy, and iloc preserve Tibble metadata without mutating inputs.",
+   "primary_fix": "37fb594730a3605c2ebee9bef59b7e65ea80725c",
+   "fix_commits": [
+    "37fb594730a3605c2ebee9bef59b7e65ea80725c",
+    "aeb040b932af1cf4dfee5733ce936f6d7281ef44",
+    "a7fb1eca93bf033b24f16f1ee06daece91bf0504"
+   ],
+   "pre_fix_commit": "3e0aeabdf97e53b7b481bddfb19abca75e6dec74",
+   "demonstrated": "confirmed: ERRORED at pre-fix 3e0aeabdf9"
+  },
+  {
+   "nodeid": "tests/property/test_property_dplyr.py::test_coalesce_first_non_missing",
+   "invariant": "coalesce returns elementwise the first non-missing value across arguments, leaving inputs unchanged and propagating missingness when all arguments are missing.",
+   "primary_fix": "71f49eff6944ef74e13b8d42ffb2ff35fb9c5936",
+   "fix_commits": [
+    "71f49eff6944ef74e13b8d42ffb2ff35fb9c5936"
+   ],
+   "pre_fix_commit": "aeb040b932af1cf4dfee5733ce936f6d7281ef44",
+   "demonstrated": "confirmed: ERRORED at pre-fix aeb040b932"
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_grouped_verbs_use_grouper_api",
+   "invariant": "grouped mutate, summarise, and filter operate per group using the current pandas grouper API and preserve per-row and per-group ordering and values.",
+   "primary_fix": "028d27255944df58aa0fcc0ebfa16e6d2b756ab5",
+   "fix_commits": [
+    "028d27255944df58aa0fcc0ebfa16e6d2b756ab5",
+    "4651dc52773af5708509dd3056a2adaed0311847",
+    "85f8e5ce3562b9d607e24be4e97bdc8a812751e2"
+   ],
+   "pre_fix_commit": "daaf8fda9eff38e7c32100db37f902dd1dd211a5",
+   "demonstrated": "confirmed: FAILED at pre-fix daaf8fda9e"
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_agg_result_compatible_order_insensitive_multiindex",
+   "invariant": "aggregation-result compatibility accepts a MultiIndex group result whose level order is reversed relative to the grouper result index whenever sizes differ across levels.",
+   "primary_fix": "df06457d7d3ca526ac0c3244a850cdc5653ee0eb",
+   "fix_commits": [
+    "df06457d7d3ca526ac0c3244a850cdc5653ee0eb"
+   ],
+   "pre_fix_commit": "b26c3fa40d0fc80fce369976149ae4c964d01c86",
+   "demonstrated": "NOT demonstrated: passed at pre-fix b26c3fa40d",
+   "note": "passed at the parent of df06457d in 4 attempts: the compatibility branch only triggers for MultiIndex group results with differing level sizes; the generated cases did not reach that branch at the pre-fix commit, so the pre-fix failure is not demonstrated."
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_grouped_numpy_nan_reductions",
+   "invariant": "numpy nan reductions and ufunc transforms applied to a grouped series evaluate per group and preserve each row group-aligned result.",
+   "primary_fix": "f2ba537bd4e8953370bf99f89af9d02f36521234",
+   "fix_commits": [
+    "f2ba537bd4e8953370bf99f89af9d02f36521234"
+   ],
+   "pre_fix_commit": "1d9f2163eb3d2c16deafd2e5772d938dd84f5ea0",
+   "demonstrated": "confirmed: FAILED at pre-fix 1d9f2163eb"
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_quantile_linear_interpolation",
+   "invariant": "quantile matches numpy linear-interpolation quantiles for scalar and vector probabilities, both ungrouped and per group.",
+   "primary_fix": "c575af49249666de140ecc2c5bd69879fa4f8b50",
+   "fix_commits": [
+    "c575af49249666de140ecc2c5bd69879fa4f8b50"
+   ],
+   "pre_fix_commit": "60f9aff37f1a1bf00c159d6f4c5f99a568eee325",
+   "demonstrated": "confirmed: ERRORED at pre-fix 60f9aff37f"
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_grouped_string_accessor_preserves_order",
+   "invariant": "grouped pandas accessor method calls transform every group and return values in group first-appearance order with each group elements in original relative order.",
+   "primary_fix": "3160aafee4c2a0b5336f5008643b94464da64d99",
+   "fix_commits": [
+    "3160aafee4c2a0b5336f5008643b94464da64d99"
+   ],
+   "pre_fix_commit": "96a758c6c4279c1bfd662b98dc5935472acd85b4",
+   "demonstrated": "confirmed: ERRORED at pre-fix 96a758c6c4"
+  },
+  {
+   "nodeid": "tests/property/test_property_core.py::test_arrange_sorts_and_preserves_rows",
+   "invariant": "arrange sorts rows by the requested expression in nondecreasing order while preserving the multiset of rows and total row count.",
+   "primary_fix": "49836fb5b30126c6bd15df7e2cec7bdfd85c4f7d",
+   "fix_commits": [
+    "49836fb5b30126c6bd15df7e2cec7bdfd85c4f7d"
+   ],
+   "pre_fix_commit": "37fb594730a3605c2ebee9bef59b7e65ea80725c",
+   "demonstrated": "confirmed: ERRORED at pre-fix 37fb594730"
+  },
+  {
+   "nodeid": "tests/property/test_property_tidyr.py::test_pivot_wider_duplicate_keys_list_columns",
+   "invariant": "pivot_wider with duplicate (id, name) keys emits a warning and list-column cells that preserve all values per key including missing sentinels.",
+   "primary_fix": "9de5dc6d49aa076aa3f11c2d69a3fba9f85af297",
+   "fix_commits": [
+    "9de5dc6d49aa076aa3f11c2d69a3fba9f85af297",
+    "9a1e6ebd74b84c1a3b385316e3ec6eac1e6d31d7"
+   ],
+   "pre_fix_commit": "c672c54859fe2e9cd4ac18b871bc73d1ad1fc983",
+   "demonstrated": "confirmed: FAILED at pre-fix c672c54859"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "9de5dc6d49aa076aa3f11c2d69a3fba9f85af297",
+   "date": "2026-12-01",
+   "subject": "audit: pandas 3.1 support, wider CI matrix, dependency refresh (#1)",
+   "module": "datar_pandas/api/tidyr/pivot_wide.py",
+   "kind": "code",
+   "test": "tests/property/test_property_tidyr.py::test_pivot_wider_duplicate_keys_list_columns",
+   "reason": ""
+  },
+  {
+   "sha": "d05b5d212e6e264cf5971394d8d69f3a573cf59a",
+   "date": "2026-04-15",
+   "subject": "style: fix type annotation issues",
+   "module": "datar_pandas/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "3416495ca13297ad7ffdb976b626247b857656e7",
+   "date": "2025-10-26",
+   "subject": "feat: suport pandas.Grouper() for group_by (pwwang/datar#215)",
+   "module": "datar_pandas/api/dplyr/group_by.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_group_by_pandas_grouper",
+   "reason": ""
+  },
+  {
+   "sha": "df06457d7d3ca526ac0c3244a850cdc5653ee0eb",
+   "date": "2025-10-26",
+   "subject": "fix: handle MultiIndex in _agg_result_compatible (pwwang/datar#214)",
+   "module": "datar_pandas/broadcast.py",
+   "kind": "code",
+   "test": "tests/property/test_property_core.py::test_agg_result_compatible_order_insensitive_multiindex",
+   "reason": ""
+  },
+  {
+   "sha": "b26c3fa40d0fc80fce369976149ae4c964d01c86",
+   "date": "2025-10-26",
+   "subject": "fix: fix fct_recode and fct_collapse with ordered factor (pwwang/datar#216)",
+   "module": "datar_pandas/api/dplyr/recode.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_recode_factor_non_string_levels",
+   "reason": ""
+  },
+  {
+   "sha": "af88dfaf7820dbd9848f1b13ff461ab71a4c5111",
+   "date": "2025-07-30",
+   "subject": "fix: update gamma test for Python version compatibility",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - gamma test Python-version compatibility update"
+  },
+  {
+   "sha": "6d94e005fce8ac7aee672817a7d8b1aaa5bc37a6",
+   "date": "2025-07-30",
+   "subject": "feat: implement reframe (pwwang/datar#210)",
+   "module": "datar_pandas/api/dplyr/reframe.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_reframe_semantics",
+   "reason": ""
+  },
+  {
+   "sha": "4651dc52773af5708509dd3056a2adaed0311847",
+   "date": "2024-03-04",
+   "subject": "fix: use _grouper for pandas < 2.2",
+   "module": "datar_pandas/utils.py",
+   "kind": "code",
+   "test": "tests/property/test_property_core.py::test_grouped_verbs_use_grouper_api",
+   "reason": ""
+  },
+  {
+   "sha": "028d27255944df58aa0fcc0ebfa16e6d2b756ab5",
+   "date": "2024-03-04",
+   "subject": "fix: use `_grouper` instead of `grouper` to dismiss depr warnings starting pandas 2.2.1",
+   "module": "datar_pandas/api/dplyr/group_data.py",
+   "kind": "code",
+   "test": "tests/property/test_property_core.py::test_grouped_verbs_use_grouper_api",
+   "reason": ""
+  },
+  {
+   "sha": "daaf8fda9eff38e7c32100db37f902dd1dd211a5",
+   "date": "2024-03-04",
+   "subject": "deps: bump pdtypes to 0.2.3 (fixing #208)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependency bump only - no runtime code change"
+  },
+  {
+   "sha": "385c86cf66394fed2fcb40528ba7e64724c54f53",
+   "date": "2024-01-23",
+   "subject": "fix: fix future.no_silent_downcasting not existing in options of pandas < 2.2",
+   "module": "datar_pandas/pandas.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-version-specific compatibility guard for pandas < 2.2 - no runtime change on installed pandas 3.1"
+  },
+  {
+   "sha": "147f207b408f41f653d166d4ca7878a8b905cf8b",
+   "date": "2024-01-22",
+   "subject": "test: fix union not keeping original key order",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - union test key-order fix"
+  },
+  {
+   "sha": "a7fb1eca93bf033b24f16f1ee06daece91bf0504",
+   "date": "2024-01-22",
+   "subject": "chore: fix deprecation of construct Tibble from manager (pandas 2.2+)",
+   "module": "datar_pandas/tibble.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_bind_rows_cols_and_tibble_metadata",
+   "reason": ""
+  },
+  {
+   "sha": "f2ba537bd4e8953370bf99f89af9d02f36521234",
+   "date": "2023-10-10",
+   "subject": "Bump datar to 0.15.3 to make np.nanmean and alike work on groupby (#65)",
+   "module": "datar_pandas/api/misc.py",
+   "kind": "code",
+   "test": "tests/property/test_property_core.py::test_grouped_numpy_nan_reductions",
+   "reason": ""
+  },
+  {
+   "sha": "a48dacad497e76c8210585f965b3ba1c5281ac07",
+   "date": "2023-10-07",
+   "subject": "\ud83d\udc9a Fix CI build",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only - no runtime change"
+  },
+  {
+   "sha": "d29b46128b72f9fdfda5ab4dc71a62455150bb47",
+   "date": "2023-10-07",
+   "subject": "\ud83d\udc9a Fix CI build",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only - no runtime change"
+  },
+  {
+   "sha": "07e73a5ce784f339abeafb7a16d8961b61254cfe",
+   "date": "2023-10-06",
+   "subject": "\u2728 Add cross_join (pwwang/datar#189)",
+   "module": "datar_pandas/api/dplyr/join.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_cross_join_cartesian",
+   "reason": ""
+  },
+  {
+   "sha": "1423bd2a118de8ed0c067e32cc08c4bc273d09e7",
+   "date": "2023-10-06",
+   "subject": "\u2728 Add pick and case_match (pwwang/datar#189)",
+   "module": "datar_pandas/api/dplyr/pick.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_pick_selects_columns",
+   "reason": ""
+  },
+  {
+   "sha": "5e53517281c59dd502821886745eaf159ee1a5eb",
+   "date": "2023-10-06",
+   "subject": "\u2728 Add consecutive_id (pwwang/datar#189)",
+   "module": "datar_pandas/api/dplyr/funs.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_consecutive_id_runs",
+   "reason": ""
+  },
+  {
+   "sha": "87698b30c60bebddcef98264f6aeca18b0feabbf",
+   "date": "2023-10-05",
+   "subject": "\u2728 Add symdiff (pwwang/datar#189)",
+   "module": "datar_pandas/api/dplyr/sets.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_symdiff_set_algebra",
+   "reason": ""
+  },
+  {
+   "sha": "e99d474376503a54f92559d132d6affd9f4b62b7",
+   "date": "2023-09-13",
+   "subject": "\ud83d\udc7d\ufe0f Align rows_*() verbs to align with dplyr 1.1.3 (pwwang/datar#188)",
+   "module": "datar_pandas/api/dplyr/rows.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_rows_key_matching_duplicate_x_keys",
+   "reason": ""
+  },
+  {
+   "sha": "177c6b3cb6e262c5a8f5db9c1896e07bcb528e24",
+   "date": "2023-09-13",
+   "subject": "\ud83d\udc7d\ufe0f [dplyr] Allow key in x to be not unique for `rows_update()` (pwwang/datar#188)",
+   "module": "datar_pandas/api/dplyr/rows.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_rows_key_matching_duplicate_x_keys",
+   "reason": ""
+  },
+  {
+   "sha": "05c95c2a573a39cb3630eb6d2404d224fde0855a",
+   "date": "2023-09-13",
+   "subject": "\ud83d\udc7d\ufe0f [dplyr] Allow key to be not unique for `rows_insert()` (pwwang/datar#188)",
+   "module": "datar_pandas/api/dplyr/rows.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_rows_key_matching_duplicate_x_keys",
+   "reason": ""
+  },
+  {
+   "sha": "209f6c632326acc91d5a690b6fd9d757dd8ed1bf",
+   "date": "2023-08-11",
+   "subject": "Update conftest.py to fix tests",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - conftest update"
+  },
+  {
+   "sha": "56a69ce2bd3420463f52f559f4891416811af3ba",
+   "date": "2023-04-12",
+   "subject": "\u2728 [dplyr] Accept negative values for `n` and `prop` for `slice` family (tidyverse/dplyr#5961)",
+   "module": "datar_pandas/api/dplyr/slice_.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_slice_negative_n_and_prop",
+   "reason": ""
+  },
+  {
+   "sha": "b108cbcf52fcfa2e81c4f9d20e730b8f10c1e727",
+   "date": "2023-04-12",
+   "subject": "\ud83d\udc7d\ufe0f [dplyr] Separate transmute() and mutate(_keep=\"none\") (tidyverse/dplyr#6086)",
+   "module": "datar_pandas/api/dplyr/mutate.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_mutate_keep_none_vs_transmute_order",
+   "reason": ""
+  },
+  {
+   "sha": "6059d20845bda755c6157024796a5faa32f9b055",
+   "date": "2023-04-12",
+   "subject": "\ud83d\udc1b [dplyr] Silence information summarise on rowwise df (tidyverse/dplyr#5837)",
+   "module": "datar_pandas/api/dplyr/summarise.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_summarise_rowwise_is_silent",
+   "reason": ""
+  },
+  {
+   "sha": "274ef4693ba546e5386e7a50053706d243052ebd",
+   "date": "2023-03-06",
+   "subject": "\ud83d\udea8 Fix linting issue",
+   "module": "datar_pandas/api/dplyr/funs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "da104a2ddd9fb43a852215f44a74d3dc99d9c65c",
+   "date": "2022-12-28",
+   "subject": "\ud83d\udc1b Fix order of colnames for any_of (pwwang/datar#166)",
+   "module": "datar_pandas/api/dplyr/tidyselect.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_any_of_preserves_requested_column_order",
+   "reason": ""
+  },
+  {
+   "sha": "b722caa7dc7c16b451cb114cf1590194657117f0",
+   "date": "2022-12-12",
+   "subject": "\u2705 Fix test for `ntile`",
+   "module": "datar_pandas/api/dplyr/_rank.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_ntile_balanced_bins",
+   "reason": ""
+  },
+  {
+   "sha": "7bd9a14a18555c5ba2a7262e485dddfe6ae19f8c",
+   "date": "2022-12-12",
+   "subject": "\ud83d\udc1b Fix `ntile` non-balanced bins by using `pd.qcut`, instead of `pd.cut` (pwwang/datar#161)",
+   "module": "datar_pandas/api/dplyr/_rank.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_ntile_balanced_bins",
+   "reason": ""
+  },
+  {
+   "sha": "c575af49249666de140ecc2c5bd69879fa4f8b50",
+   "date": "2022-12-02",
+   "subject": "Fix quantile",
+   "module": "datar_pandas/api/base/arithm.py",
+   "kind": "code",
+   "test": "tests/property/test_property_core.py::test_quantile_linear_interpolation",
+   "reason": ""
+  },
+  {
+   "sha": "b2bc7bcb836b89b4ef6b26f4b0733bab39b1d058",
+   "date": "2022-12-02",
+   "subject": "Fix gf.obj for modin (which uses gf._df)",
+   "module": "datar_pandas/api/base/asis.py",
+   "kind": "code",
+   "test": null,
+   "reason": "modin runtime unavailable - change only affects modin backend object access"
+  },
+  {
+   "sha": "3160aafee4c2a0b5336f5008643b94464da64d99",
+   "date": "2022-12-01",
+   "subject": "Fix tests",
+   "module": "datar_pandas/api/other.py",
+   "kind": "code",
+   "test": "tests/property/test_property_core.py::test_grouped_string_accessor_preserves_order",
+   "reason": ""
+  },
+  {
+   "sha": "d9d94e643e42e2fcaff0b8771bd27b81947ae8f7",
+   "date": "2022-12-01",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only - no runtime change"
+  },
+  {
+   "sha": "66ae80bd073161dfcb5225d70bd453496b7669d2",
+   "date": "2022-12-01",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only - no runtime change"
+  },
+  {
+   "sha": "c7159ff9fc46bd7d9f119810f003eb59396a36fd",
+   "date": "2022-12-01",
+   "subject": "Fix 'type' object is not subscriptable",
+   "module": "datar_pandas/typing.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing-only fix for older Python/numpy np.ndarray subscription - no runtime behavior change"
+  },
+  {
+   "sha": "505fa12de07a3192508410a3696386c968c0ebae",
+   "date": "2022-12-01",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only - no runtime change"
+  },
+  {
+   "sha": "5e60b1466daef1518dbc9a6b97dbda804977c8fd",
+   "date": "2022-12-01",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "build/packaging configuration only - no runtime change"
+  },
+  {
+   "sha": "44793303db1b872319355a97d87ea3bad281e0ec",
+   "date": "2022-12-01",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only - no runtime change"
+  },
+  {
+   "sha": "5906726eca3ec5744bc204a71b3d88e31c6292db",
+   "date": "2022-12-01",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only - no runtime change"
+  },
+  {
+   "sha": "a8b82b9593830495ea629c8c7326e1a8c2b4c8fb",
+   "date": "2022-11-29",
+   "subject": "Fix all tests",
+   "module": "datar_pandas/api/dplyr/tidyselect.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_any_of_preserves_requested_column_order",
+   "reason": ""
+  },
+  {
+   "sha": "9a1e6ebd74b84c1a3b385316e3ec6eac1e6d31d7",
+   "date": "2022-11-15",
+   "subject": "Fix all tidyr tests",
+   "module": "datar_pandas/api/tidyr/pivot_wide.py",
+   "kind": "code",
+   "test": "tests/property/test_property_tidyr.py::test_pivot_wider_duplicate_keys_list_columns",
+   "reason": ""
+  },
+  {
+   "sha": "76d80682303422e6c0f35eca33ba9a2dd0f0c00d",
+   "date": "2022-11-15",
+   "subject": "Fix most dplyr tests",
+   "module": "datar_pandas/api/dplyr/mutate.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_mutate_keep_none_vs_transmute_order",
+   "reason": ""
+  },
+  {
+   "sha": "85f8e5ce3562b9d607e24be4e97bdc8a812751e2",
+   "date": "2022-11-15",
+   "subject": "Fix a set of dplyr tests",
+   "module": "datar_pandas/api/dplyr/group_by.py",
+   "kind": "code",
+   "test": "tests/property/test_property_core.py::test_grouped_verbs_use_grouper_api",
+   "reason": ""
+  },
+  {
+   "sha": "71f49eff6944ef74e13b8d42ffb2ff35fb9c5936",
+   "date": "2022-11-14",
+   "subject": "Fix dplyr.coalesce",
+   "module": "datar_pandas/api/dplyr/funs.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_coalesce_first_non_missing",
+   "reason": ""
+  },
+  {
+   "sha": "aeb040b932af1cf4dfee5733ce936f6d7281ef44",
+   "date": "2022-11-14",
+   "subject": "Fix dplyr.bind_rows/bind_cols",
+   "module": "datar_pandas/api/dplyr/bind.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_bind_rows_cols_and_tibble_metadata",
+   "reason": ""
+  },
+  {
+   "sha": "49836fb5b30126c6bd15df7e2cec7bdfd85c4f7d",
+   "date": "2022-11-14",
+   "subject": "Fix for across and arrange",
+   "module": "datar_pandas/api/dplyr/arrange.py",
+   "kind": "code",
+   "test": "tests/property/test_property_core.py::test_arrange_sorts_and_preserves_rows",
+   "reason": ""
+  },
+  {
+   "sha": "37fb594730a3605c2ebee9bef59b7e65ea80725c",
+   "date": "2022-11-14",
+   "subject": "Fix all tibble tests",
+   "module": "datar_pandas/api/dplyr/bind.py",
+   "kind": "code",
+   "test": "tests/property/test_property_dplyr.py::test_bind_rows_cols_and_tibble_metadata",
+   "reason": ""
+  }
+ ]
+}
